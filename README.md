@@ -3,6 +3,13 @@
 Everything for the **"plan on Fable, code on Opus"** workflow, plus a few extra
 skills, in a single Claude Code plugin.
 
+> **Built on the work of [JeredBlu](https://github.com/JeredBlu).** The
+> `prd-creator`, `mcp-evaluator`, and `agent-skill-evaluator` skills — and the
+> foundation of `frugal-fable` — come from his
+> [jeredblu-marketplace](https://github.com/JeredBlu/jeredblu-marketplace) and his
+> YouTube channel. Huge thanks — please check out and support his work. See
+> [Credits](#credits) below.
+
 ## Install (one marketplace, one plugin)
 
 ```bash
@@ -40,11 +47,28 @@ machine — nothing about your projects is stored in this repo.
 
 ## Credits
 
-The `prd-creator`, `mcp-evaluator`, and `agent-skill-evaluator` skills are by
-**JeredBlu** (https://github.com/JeredBlu/jeredblu-marketplace) and are included
-here for convenience. The `frugal-fable` skill is adapted from BuilderIO's
-`efficient-fable` (via JeredBlu), extended with the Fable-plan / Opus-build mode,
-the `/fable-opus` command, and the auto-reassert hook.
+### JeredBlu
+
+The heart of this plugin is **[JeredBlu](https://github.com/JeredBlu)'s** work.
+The following skills are his, included here (with thanks) for convenience:
+
+- **`prd-creator`** — conversational PRD discovery
+- **`mcp-evaluator`** — MCP server security & privacy evaluation
+- **`agent-skill-evaluator`** — agent skill security & safety evaluation
+
+The `frugal-fable` skill is also based on his version (itself adapted from
+BuilderIO's `efficient-fable`).
+
+- 🔗 Original marketplace: https://github.com/JeredBlu/jeredblu-marketplace
+- 🎥 JeredBlu on YouTube — where these tools are shared and explained
+
+Please go support his channel and repos. ❤️
+
+### This plugin's additions
+
+On top of JeredBlu's `frugal-fable`, this repo adds the **Fable-plan / Opus-build
+mode**, the **`/fable-opus`** toggle command, and the **SessionStart re-assert
+hook** — by Eyal Menaker.
 
 If you'd rather get the JeredBlu skills from the original source, install them
 separately with:
