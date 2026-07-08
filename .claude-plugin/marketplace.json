@@ -1,0 +1,15 @@
+{
+  "name": "eyal-tools-marketplace",
+  "description": "Eyal's Claude Code toolkit: the fable-opus plan-on-Fable/code-on-Opus workflow plus JeredBlu's PRD and evaluator skills, in one install.",
+  "owner": {
+    "name": "Eyal Menaker",
+    "email": "eyal@bizdesign.org.il"
+  },
+  "plugins": [
+    {
+      "name": "eyal-tools",
+      "source": "./eyal-tools",
+      "description": "frugal-fable (with the Opus-build mode), /fable-opus toggle + auto-reassert hook, and JeredBlu's PRD Creator, MCP Evaluator, and Agent Skill Evaluator skills."
+    }
+  ]
+}

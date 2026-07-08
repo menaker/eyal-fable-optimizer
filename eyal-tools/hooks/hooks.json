@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/fable-opus-reassert.py",
+            "statusMessage": "Checking fable-opus mode"
+          }
+        ]
+      }
+    ]
+  }
+}
