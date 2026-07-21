@@ -25,9 +25,9 @@ Then **restart Claude Code**. That's it — you now have everything below.
 
 | Component | What it does |
 |---|---|
-| **`frugal-fable`** skill | Keeps Fable on the judgment and delegates heavy work to cheaper models. Includes the opt-in **Fable-plan / Opus-build mode**. |
-| **`/fable-opus`** command | Toggle the mode: `/fable-opus on`, `/fable-opus off`, `/fable-opus status`, or `/fable-opus <task>`. |
-| **SessionStart hook** | Automatically re-asserts the mode after a context auto-compaction or session resume, if it was left on. |
+| **`frugal-fable`** skill | Keeps Fable on the judgment and delegates heavy work to cheaper models. Includes the opt-in **Fable-plan / Opus-build mode** and the full-loop **Fable-plan / Opus-build / Fable-verify mode**. |
+| **`/fable-opus`** command | Toggle the modes: `/fable-opus on` (build mode), `/fable-opus verify` (verify mode), `/fable-opus off`, `/fable-opus status`, or `/fable-opus <task>`. |
+| **SessionStart hook** | Automatically re-asserts whichever mode was on after a context auto-compaction or session resume. |
 | **`prd-creator`** skill | Create comprehensive PRDs through conversational discovery. *(by JeredBlu)* |
 | **`mcp-evaluator`** skill | Security & privacy evaluation for MCP servers. *(by JeredBlu)* |
 | **`agent-skill-evaluator`** skill | Security & safety evaluation for agent skills. *(by JeredBlu)* |
@@ -41,6 +41,27 @@ Then **restart Claude Code**. That's it — you now have everything below.
    **code-writing** slice is delegated to **Opus** subagents. Non-code grunt work
    (scans, logs) may still go to cheaper models.
 4. It stays on across auto-compaction/resume until you run **`/fable-opus off`**.
+
+## Using "plan on Fable, execute on Opus, verify on Fable"
+
+The full-loop variant of the mode above, for when you want maximum assurance and
+are willing to spend Fable tokens on it:
+
+1. Set your session model to **Fable** (`/model` → Fable).
+2. Run **`/fable-opus verify`** (or `/fable-opus verify <your task>`), or just say
+   *"plan on Fable, execute on Opus, verify on Fable"* in a message.
+3. From then on, every task runs the full loop:
+   - **Plan (Fable):** decompose, spec each slice, coordinate shared files.
+   - **Execute (Opus):** every code-writing slice is delegated to Opus subagents.
+   - **Verify (Fable):** Fable reviews the full diff against the spec, build +
+     relevant tests actually run, and failures are sent back to Opus with a
+     corrective spec (after 2 failed rounds, Fable fixes directly). Nothing is
+     reported done until verification passes.
+4. The two modes are mutually exclusive — `/fable-opus on` and `/fable-opus verify`
+   switch between them; **`/fable-opus off`** turns everything off.
+
+Verify mode is the most expensive of the two: Fable reviews **every** slice, not
+just high-stakes ones. Use build mode when the stakes-based gate is enough.
 
 State is tracked per working directory in `~/.claude/fable-opus/` on your own
 machine — nothing about your projects is stored in this repo.
@@ -67,8 +88,9 @@ Please go support his channel and repos. ❤️
 ### This plugin's additions
 
 On top of JeredBlu's `frugal-fable`, this repo adds the **Fable-plan / Opus-build
-mode**, the **`/fable-opus`** toggle command, and the **SessionStart re-assert
-hook** — by Eyal Menaker.
+mode**, the full-loop **Fable-plan / Opus-build / Fable-verify mode**, the
+**`/fable-opus`** toggle command, and the **SessionStart re-assert hook** — by
+Eyal Menaker.
 
 If you'd rather get the JeredBlu skills from the original source, install them
 separately with:

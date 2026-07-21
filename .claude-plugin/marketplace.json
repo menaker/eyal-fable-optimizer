@@ -9,7 +9,7 @@
     {
       "name": "eyal-tools",
       "source": "./eyal-tools",
-      "description": "frugal-fable (with the Opus-build mode), /fable-opus toggle + auto-reassert hook, and JeredBlu's PRD Creator, MCP Evaluator, and Agent Skill Evaluator skills."
+      "description": "frugal-fable (with the Opus-build and Opus-build/Fable-verify modes), /fable-opus toggle + auto-reassert hook, and JeredBlu's PRD Creator, MCP Evaluator, and Agent Skill Evaluator skills."
     }
   ]
 }

@@ -1,6 +1,6 @@
 ---
 name: frugal-fable
-description: Use when running on Claude Fable (or any premium model) and the work is token-heavy — building features, multi-file changes, research, testing, debugging, migrations, or anything spanning many files/sources. Keeps Fable on the judgment (decompose, architect, synthesize, review) and delegates bounded, verifiable heavy-lifting to cheaper models (Haiku/Sonnet/Opus) — with a quality floor so construction work is never owned by a weak agent. Triggers on requests to "be efficient with Fable", "don't burn tokens", orchestrate subagents, or delegate work. Also supports an opt-in "plan-on-Fable, build-on-Opus" mode — triggered by "plan with Fable, code on Opus", "Opus build mode", "Fable plans / Opus writes", or "pin code to Opus" — that keeps all planning with Fable and routes every code-writing slice to Opus (see the Fable-plan / Opus-build mode section).
+description: Use when running on Claude Fable (or any premium model) and the work is token-heavy — building features, multi-file changes, research, testing, debugging, migrations, or anything spanning many files/sources. Keeps Fable on the judgment (decompose, architect, synthesize, review) and delegates bounded, verifiable heavy-lifting to cheaper models (Haiku/Sonnet/Opus) — with a quality floor so construction work is never owned by a weak agent. Triggers on requests to "be efficient with Fable", "don't burn tokens", orchestrate subagents, or delegate work. Also supports two opt-in modes: a "plan-on-Fable, build-on-Opus" mode — triggered by "plan with Fable, code on Opus", "Opus build mode", "Fable plans / Opus writes", or "pin code to Opus" — that keeps all planning with Fable and routes every code-writing slice to Opus (see the Fable-plan / Opus-build mode section); and a full-loop "plan-on-Fable, build-on-Opus, verify-on-Fable" mode — triggered by "plan on Fable, execute on Opus, verify on Fable", "Fable verify mode", "full loop mode", or "verify on Fable" — that adds a mandatory Fable verification phase after every Opus execution (see the Fable-plan / Opus-build / Fable-verify mode section).
 ---
 
 # Frugal Fable
@@ -72,9 +72,10 @@ at the right tier.
 
 This is an **alternate routing mode**, off by default. Turn it ON when the user asks
 for "plan with Fable, code on Opus", "Opus build mode", "Fable plans / Opus writes",
-"pin code to Opus", or equivalent. When it is OFF, everything above (the per-slice
-Haiku/Sonnet/Opus routing) applies unchanged — this mode changes nothing unless
-explicitly requested.
+"pin code to Opus", or equivalent (or via `/fable-opus on`). When it is OFF,
+everything above (the per-slice Haiku/Sonnet/Opus routing) applies unchanged — this
+mode changes nothing unless explicitly requested. Mutually exclusive with the
+Fable-verify mode below — turning one on turns the other off.
 
 When the mode is ON, override only the build routing:
 
@@ -99,6 +100,44 @@ In this mode the effective table is:
 | scans, grep, inventory, log & test-output reduction, doc summaries (non-code) | Haiku / Sonnet |
 | **any code construction — bounded patches, features, refactors, tests-as-code** | **Opus** |
 | decompose, architect, coordinate, integrate, final review | **Fable** |
+
+## Mode: Fable-plan / Opus-build / Fable-verify (opt-in toggle)
+
+A second **alternate routing mode**, off by default and **mutually exclusive** with
+Fable-plan / Opus-build. Turn it ON when the user asks for "plan on Fable, execute
+on Opus, verify on Fable", "Fable verify mode", "full loop mode", "verify on Fable",
+or equivalent (or via `/fable-opus verify`).
+
+Routing is identical to Fable-plan / Opus-build — Fable keeps all judgment, every
+code-writing slice goes to Opus, Haiku/Sonnet only for non-code support. The
+difference is the back half: the stakes-based quality gate is replaced by a
+**mandatory Fable verification phase** that runs after Opus executes, on every
+task — not just high-stakes ones:
+
+1. **Fable reads the full diff against the spec** — correctness, edge cases,
+   regressions, security, and spec compliance. A real review, not a skim.
+2. **Checks actually run** — build + relevant tests execute. Cheap agents may
+   *run* them (and reduce the output to file per the firewall), but **Fable judges
+   the results**.
+3. **Fail → corrective loop.** If verification fails, Fable writes a corrective
+   spec (what's wrong, expected behavior, files in scope) and sends it back to an
+   Opus subagent, then re-verifies. After **2 failed Opus rounds** on the same
+   slice, Fable takes over and fixes it directly — don't ping-pong forever.
+4. **Honest completion.** Nothing is reported "done" until Fable's verification
+   passes. If a check was skipped or something still fails, say so explicitly.
+
+In this mode the effective loop is:
+
+| Phase | Owner |
+|---|---|
+| plan: decompose, architect, spec each slice | **Fable** |
+| execute: all code construction | **Opus** |
+| verify: diff review vs spec + judge build/test results + corrective loop | **Fable** (mandatory) |
+
+Cost note: this is the most expensive of the modes — Fable reviews every slice,
+not just high-stakes ones. That's the point of opting in: maximum assurance, paid
+for in Fable tokens on the verify phase (the context firewall still applies — read
+diffs and reduced test output, not raw logs).
 
 ## The context firewall (this is the main token saver)
 

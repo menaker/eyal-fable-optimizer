@@ -13,7 +13,9 @@
 
 Conservative floor: architectural/high-stakes/one-way → Opus or Fable only. Unsure → go up one tier.
 
-**Opt-in mode — "plan with Fable, code on Opus":** when ON, ALL code construction → Opus (never Haiku/Sonnet for code); non-code scans/logs may still go Haiku/Sonnet; Fable still plans, integrates, reviews. OFF by default — default table above applies otherwise.
+**Opt-in mode — "plan with Fable, code on Opus"** (`/fable-opus on`): when ON, ALL code construction → Opus (never Haiku/Sonnet for code); non-code scans/logs may still go Haiku/Sonnet; Fable still plans, integrates, reviews. OFF by default — default table above applies otherwise.
+
+**Opt-in mode — "plan on Fable, execute on Opus, verify on Fable"** (`/fable-opus verify`): same routing as above, PLUS a mandatory Fable verify phase on EVERY slice — Fable reads the full diff vs spec, build+tests actually run (cheap agents run, Fable judges), fail → corrective spec back to Opus → re-verify (after 2 failed rounds Fable fixes directly). Nothing reported done until verification passes. Mutually exclusive with build mode.
 
 ## Context firewall
 

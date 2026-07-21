@@ -1,11 +1,19 @@
 {
   "name": "eyal-tools",
-  "version": "1.0.0",
-  "description": "Everything for the 'plan on Fable, code on Opus' workflow: the frugal-fable delegation skill (with the Opus-build mode + natural-language triggers), the /fable-opus toggle command, and a SessionStart hook that re-asserts the mode after auto-compaction or resume. Also bundles JeredBlu's PRD Creator, MCP Evaluator, and Agent Skill Evaluator skills.",
+  "version": "1.1.0",
+  "description": "Everything for the 'plan on Fable, code on Opus' workflow: the frugal-fable delegation skill (with the Opus-build mode, the full-loop Opus-build/Fable-verify mode, and natural-language triggers), the /fable-opus toggle command, and a SessionStart hook that re-asserts the active mode after auto-compaction or resume. Also bundles JeredBlu's PRD Creator, MCP Evaluator, and Agent Skill Evaluator skills.",
   "author": {
     "name": "Eyal Menaker",
     "email": "eyal@bizdesign.org.il"
   },
-  "keywords": ["fable", "opus", "orchestration", "routing", "frugal-fable", "prd", "evaluator"],
+  "keywords": [
+    "fable",
+    "opus",
+    "orchestration",
+    "routing",
+    "frugal-fable",
+    "prd",
+    "evaluator"
+  ],
   "hooks": "./hooks/hooks.json"
 }
